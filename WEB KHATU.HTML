@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khatu Shyam Yatri Digital Seva</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { height: 100%; display: flex; justify-content: center; align-items: center; font-family: Arial, sans-serif; background: #f76c6c; }
+
+    .loader-container { text-align: center; color: white; padding: 20px; }
+
+    .logo { font-size: 2rem; font-weight: bold; margin-bottom: 20px; opacity: 0; animation: fadeIn 1s forwards; }
+    @keyframes fadeIn { to { opacity: 1; } }
+
+    .spinner { width: 70px; height: 70px; border: 8px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px auto; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    .loading-text { font-size: 1.2rem; margin-bottom: 15px; }
+
+    .progress-bar { width: 250px; height: 10px; background: rgba(255,255,255,0.3); border-radius: 5px; overflow: hidden; margin: 0 auto 25px auto; }
+    .progress { width: 0%; height: 100%; background: #fff; border-radius: 5px; transition: width 0.2s ease; }
+
+    .btn-whatsapp { display: inline-block; background: #25D366; color: white; font-weight: bold; padding: 15px 30px; font-size: 1.2rem; border-radius: 50px; text-decoration: none; margin-bottom: 15px; transition: transform 0.2s, box-shadow 0.2s; }
+    .btn-whatsapp:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+
+    .contact-info { font-size: 1rem; margin-top: 10px; line-height: 1.5; }
+    .contact-info a { color: #fff; text-decoration: underline; }
+
+    @media(max-width: 480px){
+      .logo { font-size: 1.8rem; }
+      .btn-whatsapp { font-size: 1rem; padding: 12px 25px; }
+      .progress-bar { width: 200px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loader-container">
+    <div class="logo">Khatu Shyam Yatri Digital Seva</div>
+    <div class="spinner"></div>
+    <div class="loading-text">Loading, please wait...</div>
+    <div class="progress-bar">
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- WhatsApp CTA Button -->
+    <a href="https://wa.me/917976442401" target="_blank" class="btn-whatsapp">Chat on WhatsApp</a>
+
+    <!-- Email Info -->
+    <div class="contact-info">
+      Email: <a href="mailto:khatushyamsevakendra@gmail.com">khatushyamsevakendra@gmail.com</a>
+    </div>
+  </div>
+
+  <script>
+    let progress = 0;
+    const progressBar = document.getElementById('progress');
+
+    const interval = setInterval(() => {
+      progress += Math.floor(Math.random() * 5) + 1;
+      if(progress > 100) progress = 100;
+      progressBar.style.width = progress + '%';
+
+      if(progress === 100){
+        clearInterval(interval);
+        // Optional: redirect to main page after loading
+        setTimeout(() => {
+          // window.location.href = "main.html"; // Uncomment if you add a main page
+        }, 500);
+      }
+    }, 100);
+  </script>
+
+</body>
+</html>
